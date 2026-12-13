@@ -1,3 +1,6 @@
 - Asked Claude to explain what the assignment requires
 - Asked how to set up Git, Python and VS Code
 - Asked how SHA-256 works step by step (explanation only, no code)
+- - rotr was provided by ChatGPT (marked as borrowed)
+- Asked Claude to check my rotr line and explain ch and maj with 4-bit examples
+- Asked Claude how to disable Copilot and fix git push
