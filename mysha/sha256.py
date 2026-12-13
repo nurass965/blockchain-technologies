@@ -7,3 +7,17 @@ def ch(e, f, g):
 
 def maj(a, b, c):
     return (a & b) ^ (a & c) ^ (b & c)
+def big_sigma0(x):
+    return rotr_borrowed(x, 2) ^ rotr_borrowed(x, 13) ^ rotr_borrowed(x, 22)
+
+
+def big_sigma1(x):
+    return rotr_borrowed(x, 6) ^ rotr_borrowed(x, 11) ^ rotr_borrowed(x, 25)
+
+
+def small_sigma0(x):
+    return rotr_borrowed(x, 7) ^ rotr_borrowed(x, 18) ^ (x >> 3)
+
+
+def small_sigma1(x):
+    return rotr_borrowed(x, 17) ^ rotr_borrowed(x, 19) ^ (x >> 10)
