@@ -6,3 +6,4 @@
 - Asked Claude how to disable Copilot and fix git push
 - Asked Claude to review my ch and maj (they were correct)
 - Asked Claude for the rotation and shift amounts of the four sigma functions
+- Asked Claude for test values for the sigma functions
