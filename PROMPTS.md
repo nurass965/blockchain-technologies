@@ -1,0 +1,3 @@
+- Asked Claude to explain what the assignment requires
+- Asked how to set up Git, Python and VS Code
+- Asked how SHA-256 works step by step (explanation only, no code)
