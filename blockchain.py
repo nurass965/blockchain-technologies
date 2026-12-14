@@ -81,3 +81,33 @@ def mine_block(miner, difficulty=3, filename="chain.json"):
     data["pending"] = []
     save_chain_suggested(data, filename)
     return new_block
+def validate_chain(difficulty=3, filename="chain.json"):
+    data = load_chain_suggested(filename)
+    blocks = data["blocks"]
+    prefix = "0" * difficulty
+
+    for i, block in enumerate(blocks):
+        if i == 0:
+            if block["prev_hash"] != "0" * 64:
+                return False, "Invalid genesis prev_hash"
+        else:
+            if block["prev_hash"] != blocks[i - 1]["hash"]:
+                return False, f"Broken link at block {i}"
+            if not block["hash"].startswith(prefix):
+                return False, f"Invalid Proof of Work at block {i}"
+
+        if merkle_root(block["records"]) != block["merkle_root"]:
+            return False, f"Tampered records (Merkle root mismatch) at block {i}"
+
+        recalculated_hash = calculate_block_hash(
+            block["index"],
+            block["timestamp"],
+            block["prev_hash"],
+            block["merkle_root"],
+            block["miner"],
+            block["nonce"]
+        )
+        if recalculated_hash != block["hash"]:
+            return False, f"Invalid block hash at block {i}"
+
+    return True, "Blockchain is valid"
