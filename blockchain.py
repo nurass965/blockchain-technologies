@@ -1,3 +1,4 @@
+# Contains suggested lines from Gemini
 import json
 import os
 import time
@@ -25,3 +26,17 @@ def create_genesis_block():
         "hash": block_hash,
         "records": records
     }
+
+
+def load_chain_suggested(filename="chain.json"): # suggested
+    if not os.path.exists(filename): # suggested
+        data = {"blocks": [create_genesis_block()], "pending": []} # suggested
+        save_chain_suggested(data, filename) # suggested
+        return data # suggested
+    with open(filename, "r", encoding="utf-8") as f: # suggested
+        return json.load(f) # suggested
+
+
+def save_chain_suggested(data, filename="chain.json"): # suggested
+    with open(filename, "w", encoding="utf-8") as f: # suggested
+        json.dump(data, f, indent=2) # suggested
